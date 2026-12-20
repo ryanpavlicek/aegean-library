@@ -93,12 +93,53 @@
   if (reader) {
     var modeBtns = reader.querySelectorAll("[data-tr-mode]");
     var layoutBtns = reader.querySelectorAll("[data-layout-mode]");
+    var passageRows = reader.querySelectorAll(".passage-row");
+    var lastSource = reader.classList.contains("reader-mode-ai")
+      ? "ai"
+      : (reader.classList.contains("reader-mode-both") ? "both" : "human");
+    function syncEmptyTranslationRows(isTranslationOnly, src) {
+      passageRows.forEach(function (row) {
+        if (!isTranslationOnly) {
+          row.classList.remove("tr-empty");
+          return;
+        }
+        var hasVis = src === "human"
+          ? !!row.querySelector(".tr-human")
+          : (src === "ai" ? !!row.querySelector(".tr-ai") : !!row.querySelector(".tr-block"));
+        row.classList.toggle("tr-empty", !hasVis);
+      });
+    }
     function setTrMode(mode) {
-      reader.classList.remove("reader-mode-human", "reader-mode-ai", "reader-mode-both", "reader-greek-only");
-      if (mode === "human") reader.classList.add("reader-mode-human");
-      else if (mode === "ai") reader.classList.add("reader-mode-ai");
-      else if (mode === "greek") reader.classList.add("reader-greek-only");
-      else reader.classList.add("reader-mode-both");
+      reader.classList.remove(
+        "reader-mode-human",
+        "reader-mode-ai",
+        "reader-mode-both",
+        "reader-greek-only",
+        "reader-translation-only"
+      );
+      if (mode === "human") {
+        lastSource = "human";
+        reader.classList.add("reader-mode-human");
+        syncEmptyTranslationRows(false, lastSource);
+      } else if (mode === "ai") {
+        lastSource = "ai";
+        reader.classList.add("reader-mode-ai");
+        syncEmptyTranslationRows(false, lastSource);
+      } else if (mode === "both") {
+        lastSource = "both";
+        reader.classList.add("reader-mode-both");
+        syncEmptyTranslationRows(false, lastSource);
+      } else if (mode === "greek") {
+        reader.classList.add("reader-greek-only");
+        syncEmptyTranslationRows(false, lastSource);
+      } else if (mode === "translation") {
+        reader.classList.add("reader-translation-only");
+        reader.classList.add("reader-mode-" + lastSource);
+        syncEmptyTranslationRows(true, lastSource);
+      } else {
+        reader.classList.add("reader-mode-both");
+        syncEmptyTranslationRows(false, "both");
+      }
       modeBtns.forEach(function (b) {
         b.classList.toggle("active", b.getAttribute("data-tr-mode") === mode);
       });
@@ -112,6 +153,23 @@
         reader.classList.toggle("reader-stacked", lay === "stacked");
         layoutBtns.forEach(function (b) {
           b.classList.toggle("active", b.getAttribute("data-layout-mode") === lay);
+        });
+      });
+    });
+  }
+
+  // 3b. Papyri column view toggle (Parallel / Greek Only / Translation Only)
+  var papSheet = document.getElementById("papyri-sheet");
+  var colViewBtns = document.querySelectorAll("[data-col-view]");
+  if (papSheet && colViewBtns.length) {
+    colViewBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var v = btn.getAttribute("data-col-view") || "parallel";
+        papSheet.classList.remove("reader-greek-only", "reader-translation-only");
+        if (v === "greek") papSheet.classList.add("reader-greek-only");
+        else if (v === "translation") papSheet.classList.add("reader-translation-only");
+        colViewBtns.forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-col-view") === v);
         });
       });
     });
