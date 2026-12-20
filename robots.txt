@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /greek-data/
+Sitemap: https://ryanpavlicek.github.io/aegean-library/sitemap.xml

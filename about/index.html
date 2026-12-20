@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-root-prefix="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About &amp; Licenses — Aegean Library</title>
+  <meta name="description" content="Methodology, AI provenance policy, and open licenses for Aegean Library.">
+  <link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">Α</span>
+        <span>Aegean Library</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="../index.html" class="">Home</a><a href="../works/index.html" class="">Works</a><a href="../authors/index.html" class="">Authors</a><a href="../commentators/index.html" class="">Commentators</a><a href="../categories/index.html" class="">Categories</a><a href="../papyri/index.html" class="">Papyri</a><a href="../about/index.html" class="active">About & Licenses</a></nav>
+      <div class="header-tools">
+        <div class="search-wrap">
+          <input id="wiki-search-input" class="search-input" type="search"
+                 placeholder="Search works, authors, commentators… (/)"
+                 aria-label="Search library" autocomplete="off">
+          <div id="wiki-search-results" class="search-results" role="listbox"></div>
+        </div>
+        
+        <button id="theme-toggle" class="btn" type="button" aria-label="Toggle color theme">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="edition-notice">
+      <span><strong>Open-Access Static Reading Edition</strong> · Powered by <a href="https://github.com/ryanpavlicek/pyaegean" target="_blank" rel="noopener noreferrer">pyaegean</a>. This permanent static reading edition preserves the open-licensed Greek texts, translations, and linked commentaries without requiring a live server.</span>
+    </div>
+    
+        <div class="breadcrumbs"><a href="../index.html">Home</a> &rsaquo; <span>About &amp; Licenses</span></div>
+        <h1>About, Methodology &amp; Open Licenses</h1>
+        <p class="lead">
+          <strong>Aegean Library</strong> is a permanent, open-access static reading edition built from
+          <a href="https://github.com/ryanpavlicek/pyaegean" target="_blank" rel="noopener noreferrer">pyaegean</a>
+          and public open-licensed Ancient Greek corpora. It uses plain HTML, CSS, and browser-only JavaScript so
+          that the Greek texts, human translations, linked commentaries, and exploratory AI drafts remain readable on
+          GitHub Pages, the Internet Archive, or any offline copy.
+        </p>
+
+        <h2>AI Transparency &amp; Strict Separation</h2>
+        <div class="ai-banner">
+          <strong>Human Translations Always Come First:</strong> Whenever a verified open-licensed human translation
+          exists (such as Perseus Classical translations, World English Bible, Brenton's Septuagint, or Papyri.info HGV
+          papyrus translations), it is shown by default. Exploratory AI drafts are stored separately, labeled clearly
+          in amber, and never merged silently into human scholarship.
+        </div>
+        <ul>
+          <li><strong>Model:</strong> <code>pyaegean-grc-gemma4-12b-v2-Q5_K_M</code> (Apache-2.0, hosted on Hugging Face).</li>
+          <li><strong>Morpho-syntactic Grounding:</strong> Each AI draft is conditioned on <code>grc-joint-v4</code> ONNX parses and open-licensed Greek lexica (LSJ, Middle Liddell, Autenrieth, Cunliffe, Dodson, Abbott-Smith).</li>
+          <li><strong>Edition Checksums:</strong> Each AI passage is cryptographically bound via SHA-256 to its underlying Greek text.</li>
+          <li><strong>Study Notes:</strong> Grammar and vocabulary Study Notes are generated deterministically from <code>grc-joint-v4</code> parses, Smyth/BDF rules, and open lexica.</li>
+        </ul>
+
+        <h2>Zero NonCommercial Policy</h2>
+        <p>
+          Every Greek edition, human translation, documentary papyrus, commentary note, Pleiades record, and journal
+          article link included in this static edition has been verified under a non-NonCommercial open license
+          (Public Domain, CC0, CC BY, CC BY-SA, MIT, or Apache-2.0). NonCommercial (<code>NC</code> / <code>BY-NC</code>)
+          corpora are strictly excluded.
+        </p>
+
+        <h3>Work Edition Licenses in This Build (3,905 Works · 7,945 Papyri · 125 Open Commentary Sources)</h3>
+        <table class="wiki-table">
+          <thead><tr><th>License String</th><th>Works</th></tr></thead>
+          <tbody><tr><td>CC-BY-SA-4.0</td><td>2,335</td></tr><tr><td>PD</td><td>1,262</td></tr><tr><td>CC-BY-4.0</td><td>235</td></tr><tr><td>Public Domain / CC0</td><td>60</td></tr><tr><td>PD (ancient text); GLAUx corpus CC BY-SA 4.0</td><td>3</td></tr><tr><td>PD (ancient Greek text; public-domain Gutenberg edition)</td><td>3</td></tr><tr><td>PD (ancient text); GLAUx CC BY-SA 4.0</td><td>2</td></tr><tr><td>CC BY-SA 4.0</td><td>1</td></tr><tr><td>CC-BY-3.0</td><td>1</td></tr><tr><td>PD (Teubner 1912); Wikisource transcription CC BY-SA 4.0</td><td>1</td></tr><tr><td>PD (ancient text); First1KGreek/Perseus CC BY-SA 4.0</td><td>1</td></tr><tr><td>PD (ancient poem); Wikisource transcription CC BY-SA 4.0</td><td>1</td></tr></tbody>
+        </table>
+        
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>Aegean Library</strong> · Static archival reading edition of open-licensed Ancient Greek texts, human translations, commentaries, and exploratory AI drafts.
+      Zero NonCommercial texts. Generated 2026-12-20.
+      <a href="../about/index.html">Licenses &amp; AI Transparency</a>
+    </div>
+  </footer>
+
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/wiki.js"></script>
+</body>
+</html>
