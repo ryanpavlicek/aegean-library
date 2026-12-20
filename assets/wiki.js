@@ -91,12 +91,38 @@
   // 3. Reader layout & translation toggles
   var reader = document.getElementById("reader-root");
   if (reader) {
+    var layoutGroup = reader.querySelector('[aria-label="Reading layout"]');
+    if (layoutGroup && !layoutGroup.querySelector('[data-layout-mode="continuous"]')) {
+      var contBtn = document.createElement("button");
+      contBtn.className = "btn";
+      contBtn.type = "button";
+      contBtn.setAttribute("data-layout-mode", "continuous");
+      contBtn.textContent = "Continuous";
+      layoutGroup.appendChild(contBtn);
+    }
     var modeBtns = reader.querySelectorAll("[data-tr-mode]");
     var layoutBtns = reader.querySelectorAll("[data-layout-mode]");
     var passageRows = reader.querySelectorAll(".passage-row");
+    var refSpans = reader.querySelectorAll(".passage-ref span");
+    var hasTranslationBtn = !!reader.querySelector('[data-tr-mode="translation"]');
     var lastSource = reader.classList.contains("reader-mode-ai")
       ? "ai"
       : (reader.classList.contains("reader-mode-both") ? "both" : "human");
+    var currentMode = reader.classList.contains("reader-greek-only")
+      ? "greek"
+      : (reader.classList.contains("reader-mode-ai") ? "ai" : "human");
+    var currentLayout = "side";
+
+    function syncRefPrefix(isContinuous) {
+      refSpans.forEach(function (sp) {
+        var orig = sp.getAttribute("data-orig-ref");
+        if (orig === null) {
+          orig = sp.textContent || "";
+          sp.setAttribute("data-orig-ref", orig);
+        }
+        sp.textContent = isContinuous ? orig.replace(/^#\s*/, "") : orig;
+      });
+    }
     function syncEmptyTranslationRows(isTranslationOnly, src) {
       passageRows.forEach(function (row) {
         if (!isTranslationOnly) {
@@ -109,7 +135,20 @@
         row.classList.toggle("tr-empty", !hasVis);
       });
     }
+    function syncLayoutButtons() {
+      layoutBtns.forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-layout-mode") === currentLayout);
+      });
+    }
+    function applyLayout(lay) {
+      currentLayout = lay;
+      reader.classList.toggle("reader-stacked", lay === "stacked");
+      reader.classList.toggle("reader-continuous", lay === "continuous");
+      syncRefPrefix(lay === "continuous");
+      syncLayoutButtons();
+    }
     function setTrMode(mode) {
+      currentMode = mode;
       reader.classList.remove(
         "reader-mode-human",
         "reader-mode-ai",
@@ -121,21 +160,25 @@
         lastSource = "human";
         reader.classList.add("reader-mode-human");
         syncEmptyTranslationRows(false, lastSource);
+        if (currentLayout === "continuous") applyLayout("side");
       } else if (mode === "ai") {
         lastSource = "ai";
         reader.classList.add("reader-mode-ai");
         syncEmptyTranslationRows(false, lastSource);
+        if (currentLayout === "continuous") applyLayout("side");
       } else if (mode === "both") {
         lastSource = "both";
         reader.classList.add("reader-mode-both");
         syncEmptyTranslationRows(false, lastSource);
+        if (currentLayout === "continuous") applyLayout("side");
       } else if (mode === "greek") {
         reader.classList.add("reader-greek-only");
         syncEmptyTranslationRows(false, lastSource);
       } else if (mode === "translation") {
+        var effectiveSrc = (currentLayout === "continuous" && lastSource === "both") ? "human" : lastSource;
         reader.classList.add("reader-translation-only");
-        reader.classList.add("reader-mode-" + lastSource);
-        syncEmptyTranslationRows(true, lastSource);
+        reader.classList.add("reader-mode-" + effectiveSrc);
+        syncEmptyTranslationRows(true, effectiveSrc);
       } else {
         reader.classList.add("reader-mode-both");
         syncEmptyTranslationRows(false, "both");
@@ -149,11 +192,20 @@
     });
     layoutBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var lay = btn.getAttribute("data-layout-mode");
-        reader.classList.toggle("reader-stacked", lay === "stacked");
-        layoutBtns.forEach(function (b) {
-          b.classList.toggle("active", b.getAttribute("data-layout-mode") === lay);
-        });
+        var lay = btn.getAttribute("data-layout-mode") || "side";
+        if (lay === "continuous") {
+          applyLayout("continuous");
+          if (currentMode !== "greek" && currentMode !== "translation") {
+            setTrMode(hasTranslationBtn ? "translation" : "greek");
+          } else if (currentMode === "translation" && lastSource === "both") {
+            setTrMode("translation");
+          }
+        } else {
+          applyLayout(lay);
+          if (currentMode === "translation") {
+            setTrMode("translation");
+          }
+        }
       });
     });
   }

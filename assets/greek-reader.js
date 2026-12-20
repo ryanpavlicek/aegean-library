@@ -39,18 +39,27 @@
     var passages = data.passages || [];
     var totalPages = Math.max(1, Math.ceil(passages.length / PAGE_SIZE));
     if (pageNum > totalPages) pageNum = totalPages;
+    var continuousMode = false;
 
     function renderPage(p) {
       var start = (p - 1) * PAGE_SIZE;
       var slice = passages.slice(start, start + PAGE_SIZE);
       var rows = slice.map(function (pair) {
+        var refText = continuousMode ? esc(pair[0]) : ("# " + esc(pair[0]));
         return (
           '<article class="passage-row">' +
-            '<div class="passage-ref"># ' + esc(pair[0]) + '</div>' +
+            '<div class="passage-ref"><span>' + refText + '</span></div>' +
             '<div class="greek-text">' + esc(pair[1]) + '</div>' +
           '</article>'
         );
       }).join("");
+
+      var layoutToggle = (
+        '<div class="btn-group" role="group" aria-label="Reading layout">' +
+          '<button class="btn' + (!continuousMode ? ' active' : '') + '" type="button" data-greek-layout="passages">Passages</button>' +
+          '<button class="btn' + (continuousMode ? ' active' : '') + '" type="button" data-greek-layout="continuous">Continuous</button>' +
+        '</div>'
+      );
 
       var pager = "";
       if (totalPages > 1) {
@@ -68,11 +77,13 @@
         }
         pager = (
           '<div class="reader-toolbar">' +
-            prevBtn +
-            '<label style="font-size:0.85rem;color:var(--ink-muted);max-width:100%;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">Section: <select class="btn greek-page-select" style="max-width:min(100%,280px)">' + opts + '</select></label>' +
-            nextBtn +
+            '<div class="btn-group">' + prevBtn + nextBtn + '</div>' +
+            '<label style="font-size:0.85rem;color:var(--ink-muted);max-width:100%;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">Section: <select class="btn greek-page-select" style="max-width:min(100%,260px)">' + opts + '</select></label>' +
+            layoutToggle +
           '</div>'
         );
+      } else {
+        pager = '<div class="reader-toolbar"><span></span>' + layoutToggle + '</div>';
       }
 
       var cats = (data.tags || []).map(function (t) {
@@ -107,6 +118,7 @@
         }).join("") + '</ul>';
       }
       var liveRow = data.live_url ? '<tr><th>Interactive</th><td><a href="' + esc(data.live_url) + '" target="_blank" rel="noopener noreferrer">Open in Live Workbench &#8599;</a></td></tr>' : '';
+      var rootCls = continuousMode ? "reader-greek-only reader-continuous" : "reader-greek-only";
 
       mount.innerHTML =
         '<div class="breadcrumbs">' +
@@ -116,7 +128,7 @@
           '<span>' + esc(data.title) + '</span>' +
         '</div>' +
         '<div class="wiki-article-grid">' +
-          '<div style="min-width:0">' +
+          '<div id="greek-reader-root" class="' + rootCls + '" style="min-width:0">' +
             '<h1>' + esc(data.author) + ' — <em>' + esc(data.title) + '</em></h1>' +
             '<div class="badge-row">' +
               '<span class="badge">Greek Edition · ' + esc(data.license) + '</span>' +
@@ -145,6 +157,12 @@
           '</aside>' +
         '</div>';
 
+      mount.querySelectorAll("[data-greek-layout]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          continuousMode = btn.getAttribute("data-greek-layout") === "continuous";
+          renderPage(p);
+        });
+      });
       mount.querySelectorAll("[data-go-page]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var nextP = parseInt(btn.getAttribute("data-go-page"), 10);

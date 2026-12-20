@@ -421,6 +421,53 @@ h3 { font-size: 1.08rem; margin: 18px 0 8px; }
 .reader-mode-human .tr-ai { display: none; }
 .reader-mode-ai .tr-human { display: none; }
 
+.reader-continuous .passage-sheet {
+  padding: 26px 34px;
+  font-family: var(--font-serif);
+  line-height: 1.88;
+}
+.reader-continuous .passage-row {
+  display: inline;
+  padding: 0;
+  border-bottom: none;
+}
+.reader-continuous .passage-ref {
+  display: inline;
+  margin: 0 0.32em 0 0.14em;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  vertical-align: super;
+  line-height: 0;
+  color: var(--ink-faint);
+  user-select: none;
+}
+.reader-continuous .passage-cols,
+.reader-continuous .col-grc,
+.reader-continuous .col-en,
+.reader-continuous .tr-block {
+  display: inline;
+  margin: 0;
+}
+.reader-continuous .greek-text,
+.reader-continuous .en-text {
+  display: inline;
+  line-height: 1.88;
+}
+.reader-continuous .greek-text::after,
+.reader-continuous .en-text::after {
+  content: " ";
+}
+.reader-continuous .tr-label,
+.reader-continuous details.study-notes {
+  display: none;
+}
+.reader-continuous.reader-greek-only .col-en { display: none; }
+.reader-continuous.reader-translation-only .col-grc { display: none; }
+.reader-continuous.reader-mode-human .tr-ai { display: none; }
+.reader-continuous.reader-mode-ai .tr-human { display: none; }
+.reader-continuous.reader-translation-only .passage-row.tr-empty { display: none; }
+
 .greek-text {
   font-family: var(--font-serif);
   font-size: 1.12rem;
@@ -551,4 +598,5 @@ details.commentary-group[open] summary {
   .page-shell { padding: 16px 14px 48px; }
   h1 { font-size: 1.55rem; }
   .passage-row { padding: 13px 14px; }
+  .reader-continuous .passage-sheet { padding: 18px 16px; }
 }
