@@ -40,6 +40,7 @@
     var totalPages = Math.max(1, Math.ceil(passages.length / PAGE_SIZE));
     if (pageNum > totalPages) pageNum = totalPages;
     var continuousMode = false;
+    var resolvedAuthorAnchor = data.author_anchor || authorSlug(data.author);
 
     function renderPage(p) {
       var start = (p - 1) * PAGE_SIZE;
@@ -93,8 +94,15 @@
       var commHtml = "";
       if (data.commentators && data.commentators.length) {
         commHtml = '<h2>Linked Commentators</h2><div class="card-grid">' + data.commentators.map(function (c) {
-          var jump = c.linked_url ? '<div><a class="btn" href="../' + esc(c.linked_url) + '">Read Commentary &rarr;</a></div>' : '';
-          return '<div class="card"><div class="card-title"><a href="../commentators/' + esc(c.slug) + '/index.html">' + esc(c.name) + '</a></div><div class="card-sub">' + esc(c.title) + ' (' + esc(c.license) + ')</div>' + jump + '</div>';
+          var btns = '';
+          if (c.linked_url) {
+            btns += '<a class="btn" href="../' + esc(c.linked_url) + '">Read Commentary &rarr;</a> ';
+          }
+          var noteHref = c.commentary_url || (c.notes > 0 ? data.commentary_url : '');
+          if (noteHref) {
+            btns += '<a class="btn" href="../' + esc(noteHref) + '">Browse ' + (c.notes || 0).toLocaleString() + ' Note' + (c.notes === 1 ? '' : 's') + ' &rarr;</a>';
+          }
+          return '<div class="card"><div class="card-title"><a href="../commentators/' + esc(c.slug) + '/index.html">' + esc(c.name) + '</a></div><div class="card-sub">' + esc(c.title) + ' (' + esc(c.license) + ')</div>' + (btns ? '<div>' + btns + '</div>' : '') + '</div>';
         }).join("") + '</div>';
       }
       var relHtml = "";
@@ -117,6 +125,8 @@
           return '<li>' + t + ' <span class="card-sub">(' + esc(pp.authors) + ', ' + esc(pp.year) + ' · ' + esc(pp.journal) + ' · ' + esc(pp.license) + ')</span></li>';
         }).join("") + '</ul>';
       }
+      var sourceRow = (data.source_key && data.source_key !== data.work_id) ? '<tr><th>Edition Source</th><td><code>' + esc(data.source_key) + '</code></td></tr>' : '';
+      var creditRow = (data.license_detail && data.license_detail !== data.license) ? '<tr><th>Greek Edition Credit</th><td>' + esc(data.license_detail) + '</td></tr>' : '';
       var liveRow = data.live_url ? '<tr><th>Interactive</th><td><a href="' + esc(data.live_url) + '" target="_blank" rel="noopener noreferrer">Open in Live Workbench &#8599;</a></td></tr>' : '';
       var rootCls = continuousMode ? "reader-greek-only reader-continuous" : "reader-greek-only";
 
@@ -124,7 +134,7 @@
         '<div class="breadcrumbs">' +
           '<a href="../index.html">Home</a> &rsaquo; ' +
           '<a href="../works/index.html">Works</a> &rsaquo; ' +
-          '<a href="../authors/index.html#' + authorSlug(data.author) + '">' + esc(data.author) + '</a> &rsaquo; ' +
+          '<a href="../authors/index.html#' + esc(resolvedAuthorAnchor) + '">' + esc(data.author) + '</a> &rsaquo; ' +
           '<span>' + esc(data.title) + '</span>' +
         '</div>' +
         '<div class="wiki-article-grid">' +
@@ -145,12 +155,14 @@
               (data.greek_title ? '<div class="infobox-greek">' + esc(data.greek_title) + '</div>' : '') +
             '</div>' +
             '<table class="infobox-table">' +
-              '<tr><th>Author</th><td><a href="../authors/index.html#' + authorSlug(data.author) + '">' + esc(data.author) + '</a></td></tr>' +
+              '<tr><th>Author</th><td><a href="../authors/index.html#' + esc(resolvedAuthorAnchor) + '">' + esc(data.author) + '</a></td></tr>' +
               '<tr><th>Catalog ID</th><td><code>' + esc(data.work_id) + '</code></td></tr>' +
+              sourceRow +
               '<tr><th>Period</th><td>' + esc(data.period || "Ancient Greek") + '</td></tr>' +
               '<tr><th>Collection</th><td>' + esc(data.collection) + '</td></tr>' +
               '<tr><th>Greek Tokens</th><td>' + (data.tokens || 0).toLocaleString() + '</td></tr>' +
-              '<tr><th>License</th><td>' + esc(data.license) + '</td></tr>' +
+              '<tr><th>Edition License</th><td>' + esc(data.license) + '</td></tr>' +
+              creditRow +
               liveRow +
               (cats ? '<tr><th>Categories</th><td><div class="badge-row" style="margin:0">' + cats + '</div></td></tr>' : '') +
             '</table>' +

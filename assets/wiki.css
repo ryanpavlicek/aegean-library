@@ -485,6 +485,12 @@ h3 { font-size: 1.08rem; margin: 18px 0 8px; }
   line-height: 1.82;
   color: var(--ink);
 }
+.greek-unavailable {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--ink-muted);
+}
 .tr-block { margin-bottom: 10px; }
 .tr-block:last-child { margin-bottom: 0; }
 .tr-label {
@@ -499,6 +505,19 @@ h3 { font-size: 1.08rem; margin: 18px 0 8px; }
 }
 .tr-label-human { background: var(--surface-human); color: var(--human); border: 1px solid var(--human-border); }
 .tr-label-ai { background: var(--surface-ai); color: var(--ai); border: 1px solid var(--ai-border); }
+.badge-verify {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--ink-muted);
+}
+.badge-verify-ok { background: var(--surface-human); border-color: var(--human-border); color: var(--human); }
+.badge-verify-diff { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.badge-verify-unchecked { background: var(--surface-subtle); border-color: var(--border-strong); color: var(--ink-muted); }
 .ai-meta-row {
   display: flex;
   flex-wrap: wrap;
@@ -506,6 +525,12 @@ h3 { font-size: 1.08rem; margin: 18px 0 8px; }
   justify-content: space-between;
   gap: 6px;
   margin-bottom: 4px;
+}
+.ai-meta-left {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }
 .ai-meta-row .tr-label { margin-bottom: 0; }
 .ai-report-link {

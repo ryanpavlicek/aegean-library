@@ -72,12 +72,13 @@
           <strong>Human Translations Always Come First:</strong> Whenever a verified open-licensed human translation
           exists (such as Perseus Classical translations, World English Bible, Brenton's Septuagint, or Papyri.info HGV
           papyrus translations), it is shown by default. Exploratory AI drafts are stored separately, labeled clearly
-          in amber, and never merged silently into human scholarship.
+          in amber, and never merged silently into human scholarship. Works labeled "Human + AI" contain both human and
+          AI blocks somewhere in the work (not necessarily on every identical reference).
         </div>
         <ul>
           <li><strong>Model:</strong> <code>pyaegean-grc-gemma4-12b-v2-Q5_K_M</code> (Apache-2.0, hosted on Hugging Face).</li>
           <li><strong>Morpho-syntactic Grounding:</strong> Each AI draft is conditioned on <code>grc-joint-v4</code> ONNX parses and open-licensed Greek lexica (LSJ, Middle Liddell, Autenrieth, Cunliffe, Dodson, Abbott-Smith).</li>
-          <li><strong>Edition Checksums:</strong> Each AI passage is cryptographically bound via SHA-256 to its underlying Greek text.</li>
+          <li><strong>Tri-State Edition Verification:</strong> Each AI passage compares its stored canonical SHA-256 against the displayed Greek span and reports <em>Verified match</em>, <em>Edition differs</em>, or <em>Not checked</em> (when Greek text, expected digest, or span endpoints are unavailable).</li>
           <li><strong>Study Notes:</strong> Grammar and vocabulary Study Notes are generated deterministically from <code>grc-joint-v4</code> parses, Smyth/BDF rules, and open lexica.</li>
         </ul>
 
@@ -86,13 +87,22 @@
           Every Greek edition, human translation, documentary papyrus, commentary note, Pleiades record, and journal
           article link included in this static edition has been verified under a non-NonCommercial open license
           (Public Domain, CC0, CC BY, CC BY-SA, MIT, or Apache-2.0). NonCommercial (<code>NC</code> / <code>BY-NC</code>)
-          corpora are strictly excluded.
+          corpora are strictly excluded. Base-text public-domain status is always kept distinct from digital transcription
+          and English translation licenses.
         </p>
 
-        <h3>Work Edition Licenses in This Build (3,905 Works · 7,945 Papyri · 125 Open Commentary Sources)</h3>
+        
+            <h3>Authoritative Corpus Digitization &amp; Base-Text Credits</h3>
+            <table class="wiki-table">
+              <thead><tr><th>Corpus</th><th>License</th><th>Attribution &amp; Scope</th></tr></thead>
+              <tbody><tr><td>Open Apostolic Fathers (Tauber &amp; Macdonald)</td><td><code>CC BY-SA 4.0</code></td><td>CC BY-SA 4.0 (Open Apostolic Fathers — James Tauber &amp; Seumas Macdonald, Zenodo 10.5281/zenodo.2555673)</td></tr><tr><td>Documentary Papyri (DDbDP)</td><td><code>CC-BY-3.0</code></td><td>CC-BY-3.0 (DDbDP / Duke Collaboratory for Classics Computing, papyri.info)</td></tr><tr><td>Swete Septuagint (LXX) Greek Digitization (separate from Brenton PD English)</td><td><code>CC BY-SA 4.0</code></td><td>CC BY-SA 4.0 (Open Greek and Latin / First1KGreek TEI digitization &amp; Greek Wikisource Ecclesiastes via Open Greek Corpus; Henry Barclay Swete 1887–1894 Public Domain Greek base text)</td></tr><tr><td>Greek New Testament (Nestle 1904)</td><td><code>CC0-1.0</code></td><td>CC0-1.0 (morphology, lemmas, Strong&#x27;s); base Greek text public domain</td></tr><tr><td>Online Critical Pseudepigrapha (Penner et al.)</td><td><code>CC BY 4.0</code></td><td>CC BY 4.0 (Online Critical Pseudepigrapha — Ken M. Penner et al., pseudepigrapha.org)</td></tr></tbody>
+            </table>
+            
+
+        <h3>Work Edition Licenses in This Build (3,929 Editions · 7,945 Papyri · 125 Open Commentary Sources)</h3>
         <table class="wiki-table">
-          <thead><tr><th>License String</th><th>Works</th></tr></thead>
-          <tbody><tr><td>CC-BY-SA-4.0</td><td>2,335</td></tr><tr><td>PD</td><td>1,262</td></tr><tr><td>CC-BY-4.0</td><td>235</td></tr><tr><td>Public Domain / CC0</td><td>60</td></tr><tr><td>PD (ancient text); GLAUx corpus CC BY-SA 4.0</td><td>3</td></tr><tr><td>PD (ancient Greek text; public-domain Gutenberg edition)</td><td>3</td></tr><tr><td>PD (ancient text); GLAUx CC BY-SA 4.0</td><td>2</td></tr><tr><td>CC BY-SA 4.0</td><td>1</td></tr><tr><td>CC-BY-3.0</td><td>1</td></tr><tr><td>PD (Teubner 1912); Wikisource transcription CC BY-SA 4.0</td><td>1</td></tr><tr><td>PD (ancient text); First1KGreek/Perseus CC BY-SA 4.0</td><td>1</td></tr><tr><td>PD (ancient poem); Wikisource transcription CC BY-SA 4.0</td><td>1</td></tr></tbody>
+          <thead><tr><th>License String</th><th>Editions</th></tr></thead>
+          <tbody><tr><td>CC-BY-SA-4.0</td><td>2,335</td></tr><tr><td>PD</td><td>1,262</td></tr><tr><td>CC-BY-4.0</td><td>235</td></tr><tr><td>CC BY-SA 4.0</td><td>57</td></tr><tr><td>CC0-1.0</td><td>27</td></tr><tr><td>PD (ancient Greek text; public-domain Gutenberg edition)</td><td>3</td></tr><tr><td>PD (ancient text); GLAUx corpus CC BY-SA 4.0</td><td>3</td></tr><tr><td>PD (ancient text); GLAUx CC BY-SA 4.0</td><td>2</td></tr><tr><td>CC BY 4.0</td><td>1</td></tr><tr><td>CC-BY-3.0</td><td>1</td></tr><tr><td>PD (Teubner 1912); Wikisource transcription CC BY-SA 4.0</td><td>1</td></tr><tr><td>PD (ancient poem); Wikisource transcription CC BY-SA 4.0</td><td>1</td></tr><tr><td>PD (ancient text); First1KGreek/Perseus CC BY-SA 4.0</td><td>1</td></tr></tbody>
         </table>
         
   </main>
